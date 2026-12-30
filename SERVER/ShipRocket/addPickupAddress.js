@@ -2,6 +2,9 @@ import axiosLib from "axios";
 let axios = axiosLib.default;
 
 export default (data, token) => {
+    // No Shiprocket account set: orders are taken without a courier link
+    if (!process.env.SHIPROCKET_EMAIL) return Promise.resolve()
+
     return new Promise(async (resolve, reject) => {
         console.log(data)
 

@@ -71,7 +71,7 @@ function Header() {
                                 <div className="col-6">
                                     <h5 className='text-small'>
                                         <span className='UserGreenMain'><i className="fa-solid fa-truck-fast fa-lg"></i></span>&nbsp;&nbsp;
-                                        <span className='font-normal UserGrayMain'>All India Home Delivery</span>
+                                        <span className='font-normal UserGrayMain'>Home Delivery All Over Bangladesh</span>
                                     </h5>
                                 </div>
                                 <div className="col-6">
@@ -197,7 +197,7 @@ function Header() {
                                                                 }}>Cart</h6>
                                                                 <h6 className='text-small UserBlackMain' style={{ cursor: 'pointer' }} onClick={() => {
                                                                     navigate.push('/cart')
-                                                                }}>₹ {cartTotal}</h6>
+                                                                }}>৳ {cartTotal}</h6>
                                                             </>
                                                         ) : (
                                                             <>
@@ -206,7 +206,7 @@ function Header() {
                                                                 }}>Cart</h6>
                                                                 <h6 className='text-small UserBlackMain' style={{ cursor: 'pointer' }} onClick={() => {
                                                                     navigate.push('/')
-                                                                }}>₹ 0</h6>
+                                                                }}>৳ 0</h6>
                                                             </>
                                                         )
                                                     }
@@ -320,7 +320,7 @@ function Header() {
                                 <div className="col-12">
                                     <h5 className='text-small'>
                                         <span className='UserGreenMain'><i className="fa-solid fa-truck-fast fa-lg"></i></span>&nbsp;&nbsp;
-                                        <span className='font-normal UserGrayMain'>All India Home Delivery</span>
+                                        <span className='font-normal UserGrayMain'>Home Delivery All Over Bangladesh</span>
                                     </h5>
                                 </div>
                             </div>

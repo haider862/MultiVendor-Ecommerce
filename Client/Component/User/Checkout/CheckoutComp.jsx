@@ -31,7 +31,7 @@ function CheckoutComp({
         locality: '',
         address: '',
         city: '',
-        state: 'Andhra Pradesh',
+        state: 'Dhaka',
         order: OrderType,
         email: userLogged.email,
         payType: 'cod',
@@ -126,8 +126,8 @@ function CheckoutComp({
     const checkoutForm = (e) => {
         e.preventDefault()
 
-        if (orderDetails.pin.length === 6) {
-            if (orderDetails.number.length === 10) {
+        if (orderDetails.pin.length === 4) {
+            if (orderDetails.number.length === 11) {
                 setLoading(true)
                 Server.post('/users/checkPincode', {
                     pin: parseInt(orderDetails.pin)
@@ -194,17 +194,17 @@ function CheckoutComp({
                         }
                     } else {
                         setLoading(false)
-                        alert("Delivery not available your selected pincode")
+                        alert("Delivery not available your selected post code")
                     }
                 }).catch(() => {
                     setLoading(false)
                     alert("Error")
                 })
             } else {
-                alert("Pincode must 10 numbers")
+                alert("Mobile number must be 11 digits")
             }
         } else {
-            alert("Pincode must 6 numbers")
+            alert("Post code must be 4 digits")
         }
 
     }
@@ -294,7 +294,7 @@ function CheckoutComp({
                                                                         ...orderDetails,
                                                                         number: e.target.value
                                                                     })
-                                                                }} placeholder='10-digit mobile number' required />
+                                                                }} placeholder='11-digit mobile number' required />
                                                             </div>
                                                             <div className="col-md-6 mb-3">
                                                                 <input type="number" value={orderDetails.pin} onInput={(e) => {
@@ -302,7 +302,7 @@ function CheckoutComp({
                                                                         ...orderDetails,
                                                                         pin: e.target.value
                                                                     })
-                                                                }} placeholder='Pincode' required />
+                                                                }} placeholder='Post code' required />
                                                             </div>
                                                             <div className="col-md-6 mb-3">
                                                                 <input type="text" value={orderDetails.locality} onInput={(e) => {
@@ -335,42 +335,14 @@ function CheckoutComp({
                                                                         state: e.target.value
                                                                     })
                                                                 }}>
-                                                                    <option value="Andhra Pradesh">Andhra Pradesh</option>
-                                                                    <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
-                                                                    <option value="Arunachal Pradesh">Arunachal Pradesh</option>
-                                                                    <option value="Assam">Assam</option>
-                                                                    <option value="Bihar">Bihar</option>
-                                                                    <option value="Chandigarh">Chandigarh</option>
-                                                                    <option value="Chhattisgarh">Chhattisgarh</option>
-                                                                    <option value="Dadar and Nagar Haveli">Dadar and Nagar Haveli</option>
-                                                                    <option value="Daman and Diu">Daman and Diu</option>
-                                                                    <option value="Delhi">Delhi</option>
-                                                                    <option value="Lakshadweep">Lakshadweep</option>
-                                                                    <option value="Puducherry">Puducherry</option>
-                                                                    <option value="Goa">Goa</option>
-                                                                    <option value="Gujarat">Gujarat</option>
-                                                                    <option value="Haryana">Haryana</option>
-                                                                    <option value="Himachal Pradesh">Himachal Pradesh</option>
-                                                                    <option value="Jammu and Kashmir">Jammu and Kashmir</option>
-                                                                    <option value="Jharkhand">Jharkhand</option>
-                                                                    <option value="Karnataka">Karnataka</option>
-                                                                    <option value="Kerala">Kerala</option>
-                                                                    <option value="Madhya Pradesh">Madhya Pradesh</option>
-                                                                    <option value="Maharashtra">Maharashtra</option>
-                                                                    <option value="Manipur">Manipur</option>
-                                                                    <option value="Meghalaya">Meghalaya</option>
-                                                                    <option value="Mizoram">Mizoram</option>
-                                                                    <option value="Nagaland">Nagaland</option>
-                                                                    <option value="Odisha">Odisha</option>
-                                                                    <option value="Punjab">Punjab</option>
-                                                                    <option value="Rajasthan">Rajasthan</option>
-                                                                    <option value="Sikkim">Sikkim</option>
-                                                                    <option value="Tamil Nadu">Tamil Nadu</option>
-                                                                    <option value="Telangana">Telangana</option>
-                                                                    <option value="Tripura">Tripura</option>
-                                                                    <option value="Uttar Pradesh">Uttar Pradesh</option>
-                                                                    <option value="Uttarakhand">Uttarakhand</option>
-                                                                    <option value="West Bengal">West Bengal</option>
+                                                                    <option value="Dhaka">Dhaka</option>
+                                                                    <option value="Chattogram">Chattogram</option>
+                                                                    <option value="Rajshahi">Rajshahi</option>
+                                                                    <option value="Khulna">Khulna</option>
+                                                                    <option value="Barishal">Barishal</option>
+                                                                    <option value="Sylhet">Sylhet</option>
+                                                                    <option value="Rangpur">Rangpur</option>
+                                                                    <option value="Mymensingh">Mymensingh</option>
                                                                 </select>
                                                             </div>
                                                         </div>
@@ -393,10 +365,10 @@ function CheckoutComp({
                                                                 </div>
 
                                                                 <div>
-                                                                    <p>₹ {amount.totalPrice}</p>
-                                                                    <p>₹ {amount.totalDiscount}</p>
-                                                                    <p>₹ {amount.totalMrp}</p>
-                                                                    <h6 className='font-bold'>₹ {amount.totalPrice}</h6>
+                                                                    <p>৳ {amount.totalPrice}</p>
+                                                                    <p>৳ {amount.totalDiscount}</p>
+                                                                    <p>৳ {amount.totalMrp}</p>
+                                                                    <h6 className='font-bold'>৳ {amount.totalPrice}</h6>
                                                                 </div>
 
                                                             </div>
@@ -537,25 +509,6 @@ function CheckoutComp({
                                                                         <label>COD</label>
                                                                     </div>
                                                                 </div>
-                                                                <div className="col-6">
-                                                                    <input type="radio" id="option-1"
-                                                                        value='online' checked={orderDetails.payType === 'online'}
-                                                                        onChange={(e) => {
-                                                                            setOrderDetails({
-                                                                                ...orderDetails,
-                                                                                payType: e.target.value
-                                                                            })
-                                                                        }} />
-
-                                                                    <div className="BtnDiv" onClick={() => {
-                                                                        setOrderDetails({
-                                                                            ...orderDetails,
-                                                                            payType: 'online'
-                                                                        })
-                                                                    }}>
-                                                                        <label>ONLINE</label>
-                                                                    </div>
-                                                                </div>
                                                             </div>
                                                         </div>
 
@@ -639,7 +592,7 @@ function CheckoutComp({
                                                                     ...orderDetails,
                                                                     number: e.target.value
                                                                 })
-                                                            }} placeholder='10-digit mobile number' required />
+                                                            }} placeholder='11-digit mobile number' required />
                                                         </div>
                                                         <div className="col-md-6 mb-3">
                                                             <input type="number" value={orderDetails.pin} onInput={(e) => {
@@ -647,7 +600,7 @@ function CheckoutComp({
                                                                     ...orderDetails,
                                                                     pin: e.target.value
                                                                 })
-                                                            }} placeholder='Pincode' required />
+                                                            }} placeholder='Post code' required />
                                                         </div>
                                                         <div className="col-md-6 mb-3">
                                                             <input type="text" value={orderDetails.locality} onInput={(e) => {
@@ -680,42 +633,14 @@ function CheckoutComp({
                                                                     state: e.target.value
                                                                 })
                                                             }}>
-                                                                <option value="Andhra Pradesh">Andhra Pradesh</option>
-                                                                <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
-                                                                <option value="Arunachal Pradesh">Arunachal Pradesh</option>
-                                                                <option value="Assam">Assam</option>
-                                                                <option value="Bihar">Bihar</option>
-                                                                <option value="Chandigarh">Chandigarh</option>
-                                                                <option value="Chhattisgarh">Chhattisgarh</option>
-                                                                <option value="Dadar and Nagar Haveli">Dadar and Nagar Haveli</option>
-                                                                <option value="Daman and Diu">Daman and Diu</option>
-                                                                <option value="Delhi">Delhi</option>
-                                                                <option value="Lakshadweep">Lakshadweep</option>
-                                                                <option value="Puducherry">Puducherry</option>
-                                                                <option value="Goa">Goa</option>
-                                                                <option value="Gujarat">Gujarat</option>
-                                                                <option value="Haryana">Haryana</option>
-                                                                <option value="Himachal Pradesh">Himachal Pradesh</option>
-                                                                <option value="Jammu and Kashmir">Jammu and Kashmir</option>
-                                                                <option value="Jharkhand">Jharkhand</option>
-                                                                <option value="Karnataka">Karnataka</option>
-                                                                <option value="Kerala">Kerala</option>
-                                                                <option value="Madhya Pradesh">Madhya Pradesh</option>
-                                                                <option value="Maharashtra">Maharashtra</option>
-                                                                <option value="Manipur">Manipur</option>
-                                                                <option value="Meghalaya">Meghalaya</option>
-                                                                <option value="Mizoram">Mizoram</option>
-                                                                <option value="Nagaland">Nagaland</option>
-                                                                <option value="Odisha">Odisha</option>
-                                                                <option value="Punjab">Punjab</option>
-                                                                <option value="Rajasthan">Rajasthan</option>
-                                                                <option value="Sikkim">Sikkim</option>
-                                                                <option value="Tamil Nadu">Tamil Nadu</option>
-                                                                <option value="Telangana">Telangana</option>
-                                                                <option value="Tripura">Tripura</option>
-                                                                <option value="Uttar Pradesh">Uttar Pradesh</option>
-                                                                <option value="Uttarakhand">Uttarakhand</option>
-                                                                <option value="West Bengal">West Bengal</option>
+                                                                <option value="Dhaka">Dhaka</option>
+                                                                <option value="Chattogram">Chattogram</option>
+                                                                <option value="Rajshahi">Rajshahi</option>
+                                                                <option value="Khulna">Khulna</option>
+                                                                <option value="Barishal">Barishal</option>
+                                                                <option value="Sylhet">Sylhet</option>
+                                                                <option value="Rangpur">Rangpur</option>
+                                                                <option value="Mymensingh">Mymensingh</option>
                                                             </select>
                                                         </div>
                                                     </div>
@@ -735,10 +660,10 @@ function CheckoutComp({
                                                             </div>
 
                                                             <div>
-                                                                <p>₹ {amount.totalPrice}</p>
-                                                                <p>₹ {amount.totalDiscount}</p>
-                                                                <p>₹ {amount.totalMrp}</p>
-                                                                <h6 className='font-bold'>₹ {amount.totalPrice}</h6>
+                                                                <p>৳ {amount.totalPrice}</p>
+                                                                <p>৳ {amount.totalDiscount}</p>
+                                                                <p>৳ {amount.totalMrp}</p>
+                                                                <h6 className='font-bold'>৳ {amount.totalPrice}</h6>
                                                             </div>
 
                                                         </div>
@@ -877,25 +802,6 @@ function CheckoutComp({
                                                                     <label>COD</label>
                                                                 </div>
                                                             </div>
-                                                            <div className="col-6">
-                                                                <input type="radio" id="option-1"
-                                                                    value='online' checked={orderDetails.payType === 'online'}
-                                                                    onChange={(e) => {
-                                                                        setOrderDetails({
-                                                                            ...orderDetails,
-                                                                            payType: e.target.value
-                                                                        })
-                                                                    }} />
-
-                                                                <div className="BtnDiv" onClick={() => {
-                                                                    setOrderDetails({
-                                                                        ...orderDetails,
-                                                                        payType: 'online'
-                                                                    })
-                                                                }}>
-                                                                    <label>ONLINE</label>
-                                                                </div>
-                                                            </div>
                                                         </div>
                                                     </div>
 
@@ -912,8 +818,8 @@ function CheckoutComp({
                                             <div className='container'>
                                                 <div className="MainDiv">
                                                     <div>
-                                                        <h6 className='font-bold UserGrayMain'><small><del>₹ {amount.totalMrp}</del></small></h6>
-                                                        <h6 className='font-bold UserBlackMain'>₹ {amount.totalPrice}</h6>
+                                                        <h6 className='font-bold UserGrayMain'><small><del>৳ {amount.totalMrp}</del></small></h6>
+                                                        <h6 className='font-bold UserBlackMain'>৳ {amount.totalPrice}</h6>
                                                     </div>
 
                                                     <div>

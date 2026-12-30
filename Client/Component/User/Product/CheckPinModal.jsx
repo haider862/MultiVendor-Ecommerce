@@ -6,16 +6,16 @@ function CheckPinModal() {
     const [pin, setPin] = useState('')
     function formHandle(e) {
         e.preventDefault()
-        if (pin.length !== 6) {
-            alert("Pin Code Must Six Digit")
+        if (pin.length !== 4) {
+            alert("Post Code Must Four Digit")
         } else {
             Server.post('/users/checkPincode',{
                 pin : pin
             }).then((data)=>{
                 if(data.data){
-                    alert('Delivery Available On Your Selected Pin Code')
+                    alert('Delivery Available On Your Selected Post Code')
                 }else{
-                    alert('Delivery Not Available On Your Selected Pin Code')
+                    alert('Delivery Not Available On Your Selected Post Code')
                 }
             }).catch(()=>{
                 alert("Facing an error")
@@ -35,7 +35,7 @@ function CheckPinModal() {
                             <div>
                                 <input type="number" value={pin} onInput={(e) => {
                                     setPin(e.target.value)
-                                }} placeholder='Enter Pin Code' required />
+                                }} placeholder='Enter Post Code' required />
                             </div>
                             <div>
                                 <button btn-type="submit" type='submit'>check</button>

@@ -1,10 +1,11 @@
 import Razorpay from 'razorpay'
 import crypto from 'crypto'
 
-var instance = new Razorpay({
+// Without Razorpay keys the shop runs with cash on delivery only
+var instance = process.env.RAZORPAY_ID ? new Razorpay({
     key_id: process.env.RAZORPAY_ID,
     key_secret: process.env.RAZORPAY_SECREt
-})
+}) : null
 
 export default instance
 
@@ -39,6 +40,8 @@ export const refundPayment = ({ payId, price }) => {
 }
 
 export const generateRazorpay = (amount, callback) => {
+    if (!instance) return callback(null)
+
     var options = {
         amount: amount,  // amount in the smallest currency unit
         currency: "INR",

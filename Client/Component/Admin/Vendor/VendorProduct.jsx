@@ -109,10 +109,10 @@ function VendorProduct({ vendorId, loaded, setLoaded }) {
                             {obj.category}
                           </td>
                           <td>
-                            ₹{obj.price}
+                            ৳{obj.price}
                           </td>
                           <td>
-                            ₹{obj.mrp}
+                            ৳{obj.mrp}
                           </td>
                           <td>
                             {obj.discount} %

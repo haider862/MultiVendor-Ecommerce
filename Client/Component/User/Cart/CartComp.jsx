@@ -63,9 +63,9 @@ function CartComp({ products, setUpdate, amount, setOrderType }) {
                           <div className='content'>
                             <h4 className='font-bold UserBlackMain oneLineTxt-Desk-Specific'>{obj.item.name}</h4>
                             <h6 className='font-bold'>
-                              <span className='UserGrayMain'><small><del>₹ {obj.mrp}&nbsp;</del></small></span>
+                              <span className='UserGrayMain'><small><del>৳ {obj.mrp}&nbsp;</del></small></span>
                               &nbsp;&nbsp;
-                              <span className='UserBlackMain'>₹ {obj.price}</span>
+                              <span className='UserBlackMain'>৳ {obj.price}</span>
                             </h6>
 
                             <div className='RmvNQunty'>
@@ -202,10 +202,10 @@ function CartComp({ products, setUpdate, amount, setOrderType }) {
                         </div>
 
                         <div>
-                          <p>₹ {amount.totalPrice}</p>
-                          <p>₹ {amount.totalDiscount}</p>
-                          <p>₹ {amount.totalMrp}</p>
-                          <h6 className='font-bold'>₹ {amount.totalPrice}</h6>
+                          <p>৳ {amount.totalPrice}</p>
+                          <p>৳ {amount.totalDiscount}</p>
+                          <p>৳ {amount.totalMrp}</p>
+                          <h6 className='font-bold'>৳ {amount.totalPrice}</h6>
                         </div>
 
                       </div>
@@ -244,9 +244,9 @@ function CartComp({ products, setUpdate, amount, setOrderType }) {
                               <div className='content'>
                                 <h4 className='font-bold UserBlackMain oneLineTxt-Mob'>{obj.item.name}</h4>
                                 <h6 className='font-bold'>
-                                  <span className='UserGrayMain'><small><del>₹ {obj.mrp}&nbsp;</del></small></span>
+                                  <span className='UserGrayMain'><small><del>৳ {obj.mrp}&nbsp;</del></small></span>
                                   &nbsp;&nbsp;
-                                  <span className='UserBlackMain'>₹ {obj.price}</span>
+                                  <span className='UserBlackMain'>৳ {obj.price}</span>
                                 </h6>
 
                                 <div className='RmvNQunty'>
@@ -382,10 +382,10 @@ function CartComp({ products, setUpdate, amount, setOrderType }) {
                       </div>
 
                       <div>
-                        <p>₹ {amount.totalPrice}</p>
-                        <p>₹ {amount.totalDiscount}</p>
-                        <p>₹ {amount.totalMrp}</p>
-                        <h6 className='font-bold'>₹ {amount.totalPrice}</h6>
+                        <p>৳ {amount.totalPrice}</p>
+                        <p>৳ {amount.totalDiscount}</p>
+                        <p>৳ {amount.totalMrp}</p>
+                        <h6 className='font-bold'>৳ {amount.totalPrice}</h6>
                       </div>
 
                     </div>
@@ -400,8 +400,8 @@ function CartComp({ products, setUpdate, amount, setOrderType }) {
               <div className='container'>
                 <div className="MainDiv">
                   <div>
-                    <h6 className='font-bold UserGrayMain'><small><del>₹ {amount.totalMrp}</del></small></h6>
-                    <h6 className='font-bold UserBlackMain'>₹ {amount.totalPrice}</h6>
+                    <h6 className='font-bold UserGrayMain'><small><del>৳ {amount.totalMrp}</del></small></h6>
+                    <h6 className='font-bold UserBlackMain'>৳ {amount.totalPrice}</h6>
                   </div>
 
                   <div>

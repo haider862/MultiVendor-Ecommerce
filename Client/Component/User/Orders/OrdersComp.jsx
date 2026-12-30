@@ -142,8 +142,8 @@ function OrdersComp({ setSearch, search, Orders, setOrders, total, setTotal, set
                                                                                 </h4>
 
                                                                                 <h6 className='font-bold'>
-                                                                                    <span><small><del className='UserGrayMain'>₹ {obj.mrp}</del></small></span>&nbsp;&nbsp;
-                                                                                    <span className='UserBlackMain'>₹ {obj.price}</span>
+                                                                                    <span><small><del className='UserGrayMain'>৳ {obj.mrp}</del></small></span>&nbsp;&nbsp;
+                                                                                    <span className='UserBlackMain'>৳ {obj.price}</span>
                                                                                     &nbsp;&nbsp;
                                                                                     <span className='UserBlackMain'><small>QTY : {obj.quantity}</small></span>
                                                                                 </h6>

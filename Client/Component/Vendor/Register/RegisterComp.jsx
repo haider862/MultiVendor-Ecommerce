@@ -21,7 +21,7 @@ function RegisterComp() {
         pinCode: '',
         address: '',
         city: '',
-        state: 'Andhra Pradesh',
+        state: 'Dhaka',
         bankAccOwner: '',
         bankName: '',
         bankAccNumber: '',
@@ -31,17 +31,14 @@ function RegisterComp() {
     })
 
     const numberLengthCheck = () => {
-        if (formData.adharNumber.length !== 12) {
-            alert("Adhar Number Must 12 Digit")
+        if (![10, 13, 17].includes(formData.adharNumber.length)) {
+            alert("NID Number Must 10, 13 or 17 Digit")
             return false
-        } else if (formData.number.length !== 10) {
-            alert("Mobile Number Must 10 Digit")
+        } else if (formData.number.length !== 11) {
+            alert("Mobile Number Must 11 Digit")
             return false
-        } else if (formData.panNumber.length !== 10) {
-            alert("Pan Card Number Must 10 Digit")
-            return false
-        } else if (formData.pinCode.length !== 6) {
-            alert("Pin Code Number Must 6 Digit")
+        } else if (formData.pinCode.length !== 4) {
+            alert("Post Code Must 4 Digit")
             return false
         } else {
             return true
@@ -78,7 +75,7 @@ function RegisterComp() {
                             <h6>User Details</h6>
                             <div aria-label='user-details'>
                                 <div>
-                                    <label>Name In Adhar Card</label>
+                                    <label>Name In NID Card</label>
                                     <input type="text" placeholder='Enter Name'
                                         value={formData.adharName} onInput={(e) => {
                                             setFormData({
@@ -88,8 +85,8 @@ function RegisterComp() {
                                         }} required />
                                 </div>
                                 <div className='pt-3'>
-                                    <label>Adhar Number</label>
-                                    <input type="number" placeholder='Enter Adhar Number'
+                                    <label>NID Number</label>
+                                    <input type="number" placeholder='Enter NID Number'
                                         value={formData.adharNumber} onInput={(e) => {
                                             setFormData({
                                                 ...formData,
@@ -118,8 +115,8 @@ function RegisterComp() {
                                         }} required />
                                 </div>
                                 <div className='pt-3'>
-                                    <label>Pan Card Number</label>
-                                    <input type="text" placeholder='Enter Pan Number'
+                                    <label>Trade Licence Number</label>
+                                    <input type="text" placeholder='Enter Trade Licence Number'
                                         value={formData.panNumber} onInput={(e) => {
                                             setFormData({
                                                 ...formData,
@@ -128,8 +125,8 @@ function RegisterComp() {
                                         }} required />
                                 </div>
                                 <div className='pt-3'>
-                                    <label>GSTIN Number</label>
-                                    <input type="text" placeholder='Enter GSTIN / Not Mandatory'
+                                    <label>TIN / BIN Number</label>
+                                    <input type="text" placeholder='Enter TIN or BIN / Not Mandatory'
                                         value={formData.gstin} onInput={(e) => {
                                             setFormData({
                                                 ...formData,
@@ -153,8 +150,8 @@ function RegisterComp() {
                                         }} required />
                                 </div>
                                 <div className='pt-3'>
-                                    <label>Pin Code</label>
-                                    <input type="number" placeholder='Enter Pin Code'
+                                    <label>Post Code</label>
+                                    <input type="number" placeholder='Enter Post Code'
                                         value={formData.pinCode} onInput={(e) => {
                                             setFormData({
                                                 ...formData,
@@ -183,49 +180,21 @@ function RegisterComp() {
                                         }} required />
                                 </div>
                                 <div className="pt-3">
-                                    <label>State</label>
+                                    <label>Division</label>
                                     <select value={formData.state} onInput={(e) => {
                                         setFormData({
                                             ...formData,
                                             state: e.target.value
                                         })
                                     }} >
-                                        <option value="Andhra Pradesh">Andhra Pradesh</option>
-                                        <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
-                                        <option value="Arunachal Pradesh">Arunachal Pradesh</option>
-                                        <option value="Assam">Assam</option>
-                                        <option value="Bihar">Bihar</option>
-                                        <option value="Chandigarh">Chandigarh</option>
-                                        <option value="Chhattisgarh">Chhattisgarh</option>
-                                        <option value="Dadar and Nagar Haveli">Dadar and Nagar Haveli</option>
-                                        <option value="Daman and Diu">Daman and Diu</option>
-                                        <option value="Delhi">Delhi</option>
-                                        <option value="Lakshadweep">Lakshadweep</option>
-                                        <option value="Puducherry">Puducherry</option>
-                                        <option value="Goa">Goa</option>
-                                        <option value="Gujarat">Gujarat</option>
-                                        <option value="Haryana">Haryana</option>
-                                        <option value="Himachal Pradesh">Himachal Pradesh</option>
-                                        <option value="Jammu and Kashmir">Jammu and Kashmir</option>
-                                        <option value="Jharkhand">Jharkhand</option>
-                                        <option value="Karnataka">Karnataka</option>
-                                        <option value="Kerala">Kerala</option>
-                                        <option value="Madhya Pradesh">Madhya Pradesh</option>
-                                        <option value="Maharashtra">Maharashtra</option>
-                                        <option value="Manipur">Manipur</option>
-                                        <option value="Meghalaya">Meghalaya</option>
-                                        <option value="Mizoram">Mizoram</option>
-                                        <option value="Nagaland">Nagaland</option>
-                                        <option value="Odisha">Odisha</option>
-                                        <option value="Punjab">Punjab</option>
-                                        <option value="Rajasthan">Rajasthan</option>
-                                        <option value="Sikkim">Sikkim</option>
-                                        <option value="Tamil Nadu">Tamil Nadu</option>
-                                        <option value="Telangana">Telangana</option>
-                                        <option value="Tripura">Tripura</option>
-                                        <option value="Uttar Pradesh">Uttar Pradesh</option>
-                                        <option value="Uttarakhand">Uttarakhand</option>
-                                        <option value="West Bengal">West Bengal</option>
+                                        <option value="Dhaka">Dhaka</option>
+                                        <option value="Chattogram">Chattogram</option>
+                                        <option value="Rajshahi">Rajshahi</option>
+                                        <option value="Khulna">Khulna</option>
+                                        <option value="Barishal">Barishal</option>
+                                        <option value="Sylhet">Sylhet</option>
+                                        <option value="Rangpur">Rangpur</option>
+                                        <option value="Mymensingh">Mymensingh</option>
                                     </select>
                                 </div>
                             </div>
@@ -264,8 +233,8 @@ function RegisterComp() {
                                         }} required />
                                 </div>
                                 <div className='pt-3'>
-                                    <label>IFSC</label>
-                                    <input type="text" placeholder='Enter IFSC'
+                                    <label>Routing Number</label>
+                                    <input type="text" placeholder='Enter Routing Number'
                                         value={formData.bankIFSC} onInput={(e) => {
                                             setFormData({
                                                 ...formData,

@@ -116,13 +116,13 @@ function RegisterComp() {
                                 </div>
                                 <div className='pt-3'>
                                     <label>Trade Licence Number</label>
-                                    <input type="text" placeholder='Enter Trade Licence Number'
+                                    <input type="text" placeholder='Enter Trade Licence Number / Not Mandatory'
                                         value={formData.panNumber} onInput={(e) => {
                                             setFormData({
                                                 ...formData,
                                                 panNumber: e.target.value
                                             })
-                                        }} required />
+                                        }} />
                                 </div>
                                 <div className='pt-3'>
                                     <label>TIN / BIN Number</label>

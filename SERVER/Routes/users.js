@@ -11,6 +11,7 @@ import { fetchPayment, generateRazorpay, paymentVery, refundPayment } from "../R
 import getInvoice from "../ShipRocket/getInvoice.js";
 import trackProduct, { orderStatusControl } from "../ShipRocket/trackProduct.js";
 import layout from "../Helpers/layout.js";
+import plainText from '../Helpers/plainText.js'
 var router = express.Router()
 
 function CheckUser(req, res, next) {
@@ -217,7 +218,7 @@ router.get('/searchProduct/', async (req, res) => {
     }
 
     var details = {
-        search: req.query.search,
+        search: plainText(req.query.search),
         sort: req.query.sort,
         max: parseInt(req.query.max),
         min: parseInt(req.query.min),

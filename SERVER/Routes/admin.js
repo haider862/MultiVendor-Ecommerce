@@ -10,6 +10,7 @@ import admin from "../Helpers/admin.js";
 import tokenShipRocket from '../ShipRocket/token.js'
 import trackProduct, { orderStatusControl } from "../ShipRocket/trackProduct.js";
 import addPickupAddress from "../ShipRocket/addPickupAddress.js";
+import plainText from '../Helpers/plainText.js'
 
 var router = express.Router()
 
@@ -639,7 +640,7 @@ router.put('/removeItemRowTwo', CheckAdmin, (req, res) => {
 })
 
 router.get('/searchProductSimple', CheckAdmin, (req, res) => {
-    product.searchProductSimple(req.query.search).then((products) => {
+    product.searchProductSimple(plainText(req.query.search)).then((products) => {
         res.status(200).json(products)
     }).catch((err) => {
         res.status(500).json('err')

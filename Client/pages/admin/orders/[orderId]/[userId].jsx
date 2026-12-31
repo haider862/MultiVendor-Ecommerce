@@ -74,8 +74,8 @@ export default function OrderEdit() {
     return (
         <Fragment>
             <Head>
-                <title>Aquariun - Admin Edit Order</title>
-                <meta name="description" content="Aquariun Admin" />
+                <title>Meghna Bazaar - Admin Edit Order</title>
+                <meta name="description" content="Meghna Bazaar Admin" />
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
             </Head>
             <main className='Admin'>

@@ -18,8 +18,8 @@ export default function Login() {
     return (
         <Fragment>
             <Head>
-                <title>Aquariun - Vendor Login</title>
-                <meta name="description" content="Aquariun Vendor" />
+                <title>Meghna Bazaar - Vendor Login</title>
+                <meta name="description" content="Meghna Bazaar Vendor" />
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
             </Head>
             <main className='Vendor'>

@@ -86,8 +86,8 @@ export default function Products() {
     return (
         <Fragment>
             <Head>
-                <title>Aquariun - Vendor Products</title>
-                <meta name="description" content="Aquariun Vendor" />
+                <title>Meghna Bazaar - Vendor Products</title>
+                <meta name="description" content="Meghna Bazaar Vendor" />
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
             </Head>
             <main className='Vendor'>

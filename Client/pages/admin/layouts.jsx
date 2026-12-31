@@ -11,8 +11,8 @@ export default function Layouts() {
     return (
         <Fragment>
             <Head>
-                <title>Aquariun - Admin Layouts</title>
-                <meta name="description" content="Aquariun Admin" />
+                <title>Meghna Bazaar - Admin Layouts</title>
+                <meta name="description" content="Meghna Bazaar Admin" />
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
             </Head>
             <main className='Admin'>

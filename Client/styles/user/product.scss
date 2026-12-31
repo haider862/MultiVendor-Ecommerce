@@ -384,7 +384,7 @@
                     &:hover {
                         border-color: $Main2ndGreen;
                         background: $Main2ndGreen;
-                        color: $Main2ndBlack;
+                        color: white;
                     }
 
                     @media only screen and (max-width: 991px) {
@@ -396,7 +396,7 @@
                     margin-left: 10px;
                     height: 45px;
                     width: 140px;
-                    color: #222529;
+                    color: white;
                     background: $Main2ndGreen;
                     border: 2px solid $Main2ndGreen;
                     font-weight: bold;
@@ -613,7 +613,7 @@
                     &:hover {
                         border-color: $Main2ndGreen;
                         background: $Main2ndGreen;
-                        color: $Main2ndBlack;
+                        color: white;
                     }
                 }
 
@@ -622,7 +622,7 @@
                     margin-left: 10px;
                     height: 45px;
                     width: 93%;
-                    color: #222529;
+                    color: white;
                     background: $Main2ndGreen;
                     border: 2px solid $Main2ndGreen;
                     font-weight: bold;
@@ -872,7 +872,7 @@
             &:hover {
                 border-color: $Main2ndGreen;
                 background: $Main2ndGreen;
-                color: #222529;
+                color: white;
             }
         }
     }

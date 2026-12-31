@@ -11,7 +11,7 @@ function Footer() {
         (function () {
             var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
             s1.async = true;
-            s1.src = 'https://embed.tawk.to/63f323a031ebfa0fe7ee35ac/1gpms6b79';
+            s1.src = 'https://embed.tawk.to/6b35fb1d8c2ea4438f9dcce4/1kb5dprm3';
             s1.charset = 'UTF-8';
             s1.setAttribute('crossorigin', '*');
             s0.parentNode.insertBefore(s1, s0);
@@ -59,6 +59,15 @@ function Footer() {
                         </ul>
 
                     </div>
+                </div>
+
+                <div className={style.ContactArea}>
+                    <h6 className='font-bolder'>Contact Us</h6>
+                    <ul>
+                        <li>Email: <a href="mailto:info@meghnabazaar.xyz">info@meghnabazaar.xyz</a></li>
+                        <li>Phone: <a href="tel:+8801714767077">+8801714767077</a></li>
+                        <li>WhatsApp: <a href="https://wa.me/8801714767077" target="_blank" rel="noreferrer">+8801714767077</a></li>
+                    </ul>
                 </div>
 
                 <div className={style.CopyRightArea}>

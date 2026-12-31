@@ -55,6 +55,7 @@ function Footer() {
                         <ul className={style.FooterSMicons}>
                             <li><a href="https://www.facebook.com/meghnabazaarbd" target="_blank" rel="noreferrer" aria-label="Facebook"><i className="fa-brands fa-facebook-f"></i></a></li>
                             <li><a href="https://www.instagram.com/meghnabazaarbd" target="_blank" rel="noreferrer" aria-label="Instagram"><i className="fa-brands fa-instagram"></i></a></li>
+                            <li><a href="https://www.youtube.com/@MeghnaBazaar" target="_blank" rel="noreferrer" aria-label="YouTube"><i className="fa-brands fa-youtube"></i></a></li>
                         </ul>
 
                     </div>

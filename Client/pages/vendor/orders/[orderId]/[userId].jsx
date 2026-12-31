@@ -51,8 +51,8 @@ export default function Order() {
     return (
         <Fragment>
             <Head>
-                <title>Aquariun - Vendor Order Details</title>
-                <meta name="description" content="Aquariun Vendor" />
+                <title>Meghna Bazaar - Vendor Order Details</title>
+                <meta name="description" content="Meghna Bazaar Vendor" />
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
             </Head>
             <main className='Vendor'>

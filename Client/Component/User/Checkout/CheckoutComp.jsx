@@ -61,7 +61,7 @@ function CheckoutComp({
             "key": razorpayKey,
             "amount": data.totalAmount,
             "currency": "INR",
-            "name": "Aquariun",
+            "name": "Meghna Bazaar",
             "description": "Test Transaction",
             "order_id": data.razOrderId,
             "handler": function (response) {

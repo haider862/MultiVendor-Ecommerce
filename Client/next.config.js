@@ -8,12 +8,16 @@ const withPWA = require('next-pwa')({
   //skipWaiting: true,
 })
 
+// Some hosts only allow names like SERVER_URL, so both spellings work
+const serverUrl = process.env.SERVER_URL || process.env.ServerUrl
+// The address of the files is the same one without /api at the end
+const serverId = process.env.SERVER_ID || process.env.ServerId || (serverUrl || '').replace(/\/api\/?$/, '')
+
 const nextConfig = withPWA({
   reactStrictMode: true,
   env: {
-    // Some hosts only allow names like SERVER_URL, so both spellings work
-    ServerId: process.env.SERVER_ID || process.env.ServerId,
-    ServerUrl: process.env.SERVER_URL || process.env.ServerUrl
+    ServerId: serverId,
+    ServerUrl: serverUrl
   },
 })
 

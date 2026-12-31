@@ -3,6 +3,7 @@ import collections from '../Config/Collection.js'
 import bcrypt from 'bcrypt'
 import { ObjectId } from 'mongodb'
 import { cleanQuantity, findDiscount, findPrice, refreshCart } from './pricing.js'
+import { insertOtp, matchOtp } from './otp.js'
 
 export default {
     CheckUser: (details) => {
@@ -33,57 +34,8 @@ export default {
             })
         })
     },
-    matchOtp: ({ email, otp }, type, otpFor) => {
-        return new Promise((resolve, reject) => {
-            db.get().collection(collections.OTP).findOne({
-                email: email,
-                otp: otp,
-                type: type,
-                for: otpFor
-            }).then((data) => {
-                if (data) {
-                    resolve(true)
-                } else {
-                    resolve(false)
-                }
-            }).catch((err) => {
-                reject(err)
-            })
-        })
-    },
-    insertOtp: (email, otp, type, otpFor) => {
-        return new Promise((resolve, reject) => {
-            db.get().collection(collections.OTP).createIndex({ "createdAt": 1 }, { expireAfterSeconds: 10 }).then((done) => {
-                db.get().collection(collections.OTP).insertOne({
-                    createdAt: new Date(),
-                    email: email,
-                    otp: otp,
-                    type: type,
-                    for: otpFor
-                }).then((done) => {
-                    resolve(done)
-                }).catch((err) => {
-                    reject(err)
-                })
-            }).catch((err) => {
-                if (err.code === 85) {
-                    db.get().collection(collections.OTP).insertOne({
-                        createdAt: new Date(),
-                        email: email,
-                        otp: otp,
-                        type: type,
-                        for: otpFor
-                    }).then((done) => {
-                        resolve(done)
-                    }).catch((err) => {
-                        reject(err)
-                    })
-                } else {
-                    reject(err)
-                }
-            })
-        })
-    },
+    matchOtp,
+    insertOtp,
     CreateUser: (details) => {
         return new Promise(async (resolve, reject) => {
             let user = await db.get().collection(collections.USERS).findOne({

@@ -1,6 +1,7 @@
 import db from '../Config/Connection.js'
 import collections from '../Config/Collection.js'
 import { ObjectId } from 'mongodb'
+import { insertOtp, matchOtp } from './otp.js'
 
 export default {
     addVendor: (details) => {
@@ -55,57 +56,8 @@ export default {
             })
         })
     },
-    insertOtp: (email, otp, type, otpFor) => {
-        return new Promise((resolve, reject) => {
-            db.get().collection(collections.OTP).createIndex({ "createdAt": 1 }, { expireAfterSeconds: 10 }).then((done) => {
-                db.get().collection(collections.OTP).insertOne({
-                    createdAt: new Date(),
-                    email: email,
-                    otp: otp,
-                    type: type,
-                    for: otpFor
-                }).then((done) => {
-                    resolve(done)
-                }).catch((err) => {
-                    reject(err)
-                })
-            }).catch((err) => {
-                if (err.code === 85) {
-                    db.get().collection(collections.OTP).insertOne({
-                        createdAt: new Date(),
-                        email: email,
-                        otp: otp,
-                        type: type,
-                        for: otpFor
-                    }).then((done) => {
-                        resolve(done)
-                    }).catch((err) => {
-                        reject(err)
-                    })
-                } else {
-                    reject(err)
-                }
-            })
-        })
-    },
-    matchOtp: ({ email, otp }, type, otpFor) => {
-        return new Promise((resolve, reject) => {
-            db.get().collection(collections.OTP).findOne({
-                email: email,
-                otp: otp,
-                type: type,
-                for: otpFor
-            }).then((data) => {
-                if (data) {
-                    resolve(true)
-                } else {
-                    resolve(false)
-                }
-            }).catch((err) => {
-                reject(err)
-            })
-        })
-    },
+    insertOtp,
+    matchOtp,
     getVendorAccepted: (email) => {
         return new Promise((resolve, reject) => {
             db.get().collection(collections.VENDORS).findOne({

@@ -374,7 +374,7 @@ router.post('/sentOtpSignUp', (req, res) => {
                     let mailDetails = {
                         from: process.env.MAIL_FROM,
                         to: req.body.email,
-                        subject: 'Test mail',
+                        subject: 'Your verification code',
                         text: `your verification code is ${data.otp}`
                     }
 
@@ -391,7 +391,7 @@ router.post('/sentOtpSignUp', (req, res) => {
                                 let mailDetails = {
                                     from: process.env.MAIL_FROM,
                                     to: req.body.email,
-                                    subject: 'Test mail',
+                                    subject: 'Your verification code',
                                     text: `your verification code is ${otp}`
                                 }
 
@@ -423,7 +423,7 @@ router.post('/resentOtpSignUp', (req, res) => {
             let mailDetails = {
                 from: process.env.MAIL_FROM,
                 to: req.body.email,
-                subject: 'Test mail',
+                subject: 'Your verification code',
                 text: `your verification code is ${data.otp}`
             }
 
@@ -440,7 +440,7 @@ router.post('/resentOtpSignUp', (req, res) => {
                         let mailDetails = {
                             from: process.env.MAIL_FROM,
                             to: req.body.email,
-                            subject: 'Test mail',
+                            subject: 'Your verification code',
                             text: `your verification code is ${otp}`
                         }
 
@@ -533,7 +533,7 @@ router.post('/sentOtpForgot', (req, res) => {
                     let mailDetails = {
                         from: process.env.MAIL_FROM,
                         to: req.body.email,
-                        subject: 'Test mail',
+                        subject: 'Your verification code',
                         text: `your verification code is ${data.otp} for forgot password`
                     }
 
@@ -550,7 +550,7 @@ router.post('/sentOtpForgot', (req, res) => {
                                 let mailDetails = {
                                     from: process.env.MAIL_FROM,
                                     to: req.body.email,
-                                    subject: 'Test mail',
+                                    subject: 'Your verification code',
                                     text: `your verification code is ${otp} for forgot password`
                                 }
 
@@ -588,7 +588,7 @@ router.post('/resentOtpForgot', (req, res) => {
                     let mailDetails = {
                         from: process.env.MAIL_FROM,
                         to: req.body.email,
-                        subject: 'Test mail',
+                        subject: 'Your verification code',
                         text: `your verification code is ${data.otp} for forgot password`
                     }
 
@@ -605,7 +605,7 @@ router.post('/resentOtpForgot', (req, res) => {
                                 let mailDetails = {
                                     from: process.env.MAIL_FROM,
                                     to: req.body.email,
-                                    subject: 'Test mail',
+                                    subject: 'Your verification code',
                                     text: `your verification code is ${otp} for forgot password`
                                 }
 

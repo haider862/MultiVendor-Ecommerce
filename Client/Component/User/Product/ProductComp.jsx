@@ -301,7 +301,7 @@ function ProductComp() {
                     <h6 style={{ fontSize: '14px' }}>
                       <span className='UserGrayMain font-normal'>DELIVERY:&nbsp;</span>
                       <span className='font-bold'
-                        style={{ cursor: 'pointer', color: '#60e290' }}
+                        style={{ cursor: 'pointer', color: '#1877f2' }}
                         data-bs-toggle="modal" data-bs-target="#checkPinModal"
                       >CHECK PIN CODE</span>
                     </h6>
@@ -896,7 +896,7 @@ function ProductComp() {
                   <h6 style={{ fontSize: '14px' }}>
                     <span className='UserGrayMain font-normal'>DELIVERY:&nbsp;</span>
                     <span className='font-bold'
-                      style={{ cursor: 'pointer', color: '#60e290' }}
+                      style={{ cursor: 'pointer', color: '#1877f2' }}
                       data-bs-toggle="modal" data-bs-target="#checkPinModal"
                     >CHECK PIN CODE</span>
                   </h6>

@@ -59,6 +59,7 @@ function Footer() {
                             <li><a href="https://www.tiktok.com/@meghnabazaar" target="_blank" rel="noreferrer" aria-label="TikTok"><i className="fa-brands fa-tiktok"></i></a></li>
                             <li><a href="https://www.pinterest.com/meghnabazaar09/" target="_blank" rel="noreferrer" aria-label="Pinterest"><i className="fa-brands fa-pinterest-p"></i></a></li>
                             <li><a href="https://t.me/meghnabazaarbd" target="_blank" rel="noreferrer" aria-label="Telegram"><i className="fa-brands fa-telegram"></i></a></li>
+                            <li><button type="button" aria-label="Blog (coming soon)"><i className="fa-brands fa-blogger-b"></i></button></li>
                         </ul>
 
                     </div>

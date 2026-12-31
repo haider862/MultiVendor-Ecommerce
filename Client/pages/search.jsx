@@ -13,7 +13,7 @@ export const getServerSideProps = async ({ query }) => {
     try {
         let response = await Server.get(`/users/searchProduct/`, {
             params: {
-                search: query.name,
+                search: query.name || '',
                 page: 1,
                 sort: { '_id': -1 },
                 min: 0,
@@ -59,7 +59,7 @@ function Search({ res }) {
             try {
                 let response = await Server.get(`/users/searchProduct/`, {
                     params: {
-                        search: router.query.name,
+                        search: router.query.name || '',
                         page: 1,
                         sort: { '_id': -1 },
                         min: 0,
@@ -89,7 +89,7 @@ function Search({ res }) {
             try {
                 let response = await Server.get(`/users/searchProduct/`, {
                     params: {
-                        search: router.query.name,
+                        search: router.query.name || '',
                         page: pageNum,
                         sort: filter.sort,
                         min: filter.min,
@@ -111,7 +111,7 @@ function Search({ res }) {
     return (
         <Fragment>
             <Head>
-                <title>{`Meghna Bazaar - Search ${router.query.name}`}</title>
+                <title>{`Meghna Bazaar - Search ${router.query.name || ''}`}</title>
                 <meta name="description" content="Meghna Bazaar, online beauty and personal care shop in Bangladesh." />
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
             </Head>

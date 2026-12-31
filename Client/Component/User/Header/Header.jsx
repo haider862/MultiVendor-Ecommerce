@@ -30,7 +30,7 @@ function Header() {
 
     function SearchSubmit(e) {
         e.preventDefault()
-        navigate.push(`/search?name=${search}`);
+        navigate.push(`/search?name=${encodeURIComponent(search.trim())}`);
     }
 
     useEffect(() => {

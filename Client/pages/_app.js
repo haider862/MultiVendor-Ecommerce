@@ -1,5 +1,5 @@
 import Loading from '@/Component/Loading/Loading';
-import Server, { adminCheck, userCheck, vendorCheck } from '@/Config/Server';
+import { adminCheck, userAxios, userCheck, vendorCheck } from '@/Config/Server';
 import ContentControl from '@/ContentControl/ContentControl';
 import '@/styles/global.scss'
 import { Router, useRouter } from 'next/router';
@@ -91,14 +91,12 @@ export default function App({ Component, pageProps }) {
         userCheck(token, (data) => {
           if (data.status) {
             setUserLogged(data)
-            Server.get('/users/getCartTotalPrice', {
-              params: {
-                userId: data._id
-              }
-            }).then((total) => {
-              setCartTotal(total.data.totalPrice)
-            }).catch((err) => {
-              console.log("Something Wrong")
+            userAxios((server) => {
+              server.get('/users/getCartTotalPrice').then((total) => {
+                if (!total.data.login) setCartTotal(total.data.totalPrice)
+              }).catch((err) => {
+                console.log("Something Wrong")
+              })
             })
           } else {
             setUserLogged({ status: false })

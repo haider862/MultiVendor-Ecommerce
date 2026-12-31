@@ -160,36 +160,50 @@ function CheckoutComp({
                             })
                         } else {
                             setLoading(true)
-                            Server.post('/users/order-item-cod', {
-                                userId: userLogged._id,
-                                order: orderDetails
-                            }).then(() => {
-                                setLoading(false)
-                                setOrderType(type => ({
-                                    ...type,
-                                    order: false,
-                                    type: '',
-                                    exAction: true,
-                                    exActionData: {
-                                        failed: false,
-                                        success: true
+                            userAxios((server) => {
+                                server.post('/users/order-item-cod', {
+                                    order: orderDetails
+                                }).then((res) => {
+                                    setLoading(false)
+                                    if (res.data.login) {
+                                        setUserLogged({ status: false })
+                                        localStorage.removeItem('token')
+                                        setLogError(true)
+                                        setLoginModal(loginModal => ({
+                                            ...loginModal,
+                                            btn: true,
+                                            member: true,
+                                            active: true,
+                                            forgot: false
+                                        }))
+                                        return
                                     }
-                                }))
-                                navigate.push('/ordersuccess') // done page
-                            }).catch((data) => {
-                                setLoading(false)
+                                    setOrderType(type => ({
+                                        ...type,
+                                        order: false,
+                                        type: '',
+                                        exAction: true,
+                                        exActionData: {
+                                            failed: false,
+                                            success: true
+                                        }
+                                    }))
+                                    navigate.push('/ordersuccess') // done page
+                                }).catch((data) => {
+                                    setLoading(false)
 
-                                setOrderType(type => ({
-                                    ...type,
-                                    order: false,
-                                    type: '',
-                                    exAction: true,
-                                    exActionData: {
-                                        failed: true,
-                                        success: false
-                                    }
-                                }))
-                                navigate.push('/orderfailed') // fail page
+                                    setOrderType(type => ({
+                                        ...type,
+                                        order: false,
+                                        type: '',
+                                        exAction: true,
+                                        exActionData: {
+                                            failed: true,
+                                            success: false
+                                        }
+                                    }))
+                                    navigate.push('/orderfailed') // fail page
+                                })
                             })
                         }
                     } else {

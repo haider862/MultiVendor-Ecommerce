@@ -2,6 +2,8 @@ import db from '../Config/Connection.js'
 import collections from '../Config/Collection.js'
 import bcrypt from 'bcrypt'
 import { ObjectId } from 'mongodb'
+import { cleanQuantity, findDiscount, findPrice, refreshCart } from './pricing.js'
+import { insertOtp, matchOtp } from './otp.js'
 
 export default {
     CheckUser: (details) => {
@@ -32,57 +34,8 @@ export default {
             })
         })
     },
-    matchOtp: ({ email, otp }, type, otpFor) => {
-        return new Promise((resolve, reject) => {
-            db.get().collection(collections.OTP).findOne({
-                email: email,
-                otp: otp,
-                type: type,
-                for: otpFor
-            }).then((data) => {
-                if (data) {
-                    resolve(true)
-                } else {
-                    resolve(false)
-                }
-            }).catch((err) => {
-                reject(err)
-            })
-        })
-    },
-    insertOtp: (email, otp, type, otpFor) => {
-        return new Promise((resolve, reject) => {
-            db.get().collection(collections.OTP).createIndex({ "createdAt": 1 }, { expireAfterSeconds: 10 }).then((done) => {
-                db.get().collection(collections.OTP).insertOne({
-                    createdAt: new Date(),
-                    email: email,
-                    otp: otp,
-                    type: type,
-                    for: otpFor
-                }).then((done) => {
-                    resolve(done)
-                }).catch((err) => {
-                    reject(err)
-                })
-            }).catch((err) => {
-                if (err.code === 85) {
-                    db.get().collection(collections.OTP).insertOne({
-                        createdAt: new Date(),
-                        email: email,
-                        otp: otp,
-                        type: type,
-                        for: otpFor
-                    }).then((done) => {
-                        resolve(done)
-                    }).catch((err) => {
-                        reject(err)
-                    })
-                } else {
-                    reject(err)
-                }
-            })
-        })
-    },
+    matchOtp,
+    insertOtp,
     CreateUser: (details) => {
         return new Promise(async (resolve, reject) => {
             let user = await db.get().collection(collections.USERS).findOne({
@@ -275,7 +228,18 @@ export default {
             }
         })
     },
-    addToCart: ({ userId, item }) => {
+    addToCart: async ({ userId, item }) => {
+        let found = await findPrice(item.proId, item.variantSize)
+        if (!found) throw new Error('product not available')
+
+        item = {
+            quantity: cleanQuantity(item.quantity),
+            proId: item.proId,
+            price: found.price,
+            mrp: found.mrp,
+            variantSize: found.variantSize
+        }
+
         return new Promise(async (resolve, reject) => {
             let cart = await db.get().collection(collections.CART).findOne({
                 user: userId
@@ -348,7 +312,9 @@ export default {
             }
         })
     },
-    getCartItems: (userId) => {
+    getCartItems: async (userId) => {
+        await refreshCart(userId)
+
         return new Promise(async (resolve, reject) => {
             let result = await db.get().collection(collections.CART).aggregate([
                 {
@@ -596,7 +562,9 @@ export default {
     },
     changeQuantityCart: ({ userId, proId, action, quantity }) => {
         return new Promise((resolve, reject) => {
-            if (quantity + action === 0) {
+            if (action !== 1 && action !== -1) {
+                reject()
+            } else if (quantity + action === 0) {
                 resolve()
             } else {
                 db.get().collection(collections.CART).updateOne({
@@ -614,7 +582,9 @@ export default {
             }
         })
     },
-    getCartTotalPrice: (userId) => {
+    getCartTotalPrice: async (userId) => {
+        await refreshCart(userId)
+
         return new Promise(async (resolve, reject) => {
             let amount = await db.get().collection(collections.CART).aggregate([
                 {
@@ -694,7 +664,10 @@ export default {
             }
         })
     },
-    getCartTotalPriceCheckout: (userId, discount) => {
+    getCartTotalPriceCheckout: async (userId, cupon) => {
+        await refreshCart(userId)
+        let discount = await findDiscount(cupon)
+
         return new Promise(async (resolve, reject) => {
             let amount = await db.get().collection(collections.CART).aggregate([
                 {
@@ -728,9 +701,8 @@ export default {
                     $project: {
                         user: 1,
                         item: { $arrayElemAt: ['$product', 0] },
-                        quantity: 1,
-                        price: 1,
-                        mrp: 1
+                        price: { $multiply: ['$quantity', '$price'] },
+                        mrp: { $multiply: ['$quantity', '$mrp'] }
                     }
                 }, {
                     $match: {
@@ -743,10 +715,10 @@ export default {
                         price: {
                             $cond: {
                                 if: {
-                                    $gte: ['$price', parseInt(discount.min)]
+                                    $gte: ['$price', discount.min]
                                 }, then: {
                                     $subtract: ['$price', {
-                                        $multiply: ['$price', parseFloat(`.${discount.discount}`)]
+                                        $multiply: ['$price', discount.rate]
                                     }]
                                 }, else: "$price"
                             }
@@ -802,7 +774,10 @@ export default {
 
         })
     },
-    getCartProduct4Order: ({ userId, payment_id }, { discount }, details, OrderId, extraDiscount) => {
+    getCartProduct4Order: async ({ userId, payment_id }, { discount: cupon }, details, OrderId, extraDiscount) => {
+        await refreshCart(userId)
+        let discount = await findDiscount(cupon)
+
         return new Promise(async (resolve, reject) => {
             let products = await db.get().collection(collections.CART).aggregate([
                 {
@@ -863,7 +838,7 @@ export default {
                                 if: {
                                     $gte: [{
                                         $multiply: ['$quantity', '$price']
-                                    }, parseInt(discount.min)]
+                                    }, discount.min]
                                 }, then: {
                                     $trunc: [{
                                         $subtract: [{
@@ -871,7 +846,7 @@ export default {
                                         }, {
                                             $multiply: [{
                                                 $multiply: ['$quantity', '$price']
-                                            }, parseFloat(`.${discount.discount}`)]
+                                            }, discount.rate]
                                         }]
                                     }, 1]
                                 }, else: {
@@ -887,18 +862,18 @@ export default {
                         unitPrice: {
                             $cond: {
                                 if: {
-                                    $gte: ['$price', parseInt(discount.min)]
+                                    $gte: ['$price', discount.min]
                                 }, then: {
                                     $trunc: [{
                                         $subtract: ['$price', {
-                                            $multiply: ['$price', parseFloat(`.${discount.discount}`)]
+                                            $multiply: ['$price', discount.rate]
                                         }]
                                     }, 1]
                                 }, else: "$price"
                             }
                         },
                         selling_price: '$price',
-                        details: details,
+                        details: { $literal: details },
                         OrderId: OrderId,
                         payId: payment_id,
                         return: '$item.return',
@@ -1040,7 +1015,13 @@ export default {
             })
         })
     },
-    getTotalPriceProduct: ({ proId, quantity, discount, buyDetails }) => {
+    getTotalPriceProduct: async ({ proId, quantity: wanted, discount: cupon, buyDetails: chosen }) => {
+        let buyDetails = await findPrice(proId, chosen?.variantSize)
+        if (!buyDetails) throw new Error('product not available')
+
+        let quantity = cleanQuantity(wanted)
+        let discount = await findDiscount(cupon)
+
         return new Promise(async (resolve, reject) => {
             let amount = await db.get().collection(collections.PRODUCTS).aggregate([
                 {
@@ -1062,10 +1043,10 @@ export default {
                         price: {
                             $cond: {
                                 if: {
-                                    $gte: ['$price', parseInt(discount.min)]
+                                    $gte: ['$price', discount.min]
                                 }, then: {
                                     $subtract: ['$price', {
-                                        $multiply: ['$price', parseFloat(`.${discount.discount}`)]
+                                        $multiply: ['$price', discount.rate]
                                     }]
                                 }, else: '$price'
                             }
@@ -1087,7 +1068,11 @@ export default {
                         }
                     }
                 }
-            ]).toArray()
+            ]).toArray().catch((err) => {
+                reject(err)
+            })
+
+            if (!amount) return
 
             if (amount.length !== 0) {
                 amount = {
@@ -1108,7 +1093,17 @@ export default {
             resolve(amount)
         })
     },
-    getBuyProduct4Order: ({ userId, payment_id }, { discount, order }, details, OrderId, extraDiscount) => {
+    getBuyProduct4Order: async ({ userId, payment_id }, { discount: cupon, order: chosen }, details, OrderId, extraDiscount) => {
+        let found = await findPrice(chosen.proId, chosen.buyDetails?.variantSize)
+        if (!found) throw new Error('product not available')
+
+        let order = {
+            proId: chosen.proId,
+            quantity: cleanQuantity(chosen.quantity),
+            buyDetails: found
+        }
+        let discount = await findDiscount(cupon)
+
         return new Promise(async (resolve, reject) => {
             let products = await db.get().collection(collections.PRODUCTS).aggregate([
                 {
@@ -1131,7 +1126,7 @@ export default {
                                 if: {
                                     $gte: [{
                                         $multiply: [parseInt(order.quantity), parseInt(order.buyDetails.price)]
-                                    }, parseInt(discount.min)]
+                                    }, discount.min]
                                 }, then: {
                                     $trunc: [{
                                         $subtract: [{
@@ -1139,7 +1134,7 @@ export default {
                                         }, {
                                             $multiply: [{
                                                 $multiply: [parseInt(order.quantity), parseInt(order.buyDetails.price)]
-                                            }, parseFloat(`.${discount.discount}`)]
+                                            }, discount.rate]
                                         }]
                                     }, 1]
                                 }, else: {
@@ -1155,11 +1150,11 @@ export default {
                         unitPrice: {
                             $cond: {
                                 if: {
-                                    $gte: [parseInt(order.buyDetails.price), parseInt(discount.min)]
+                                    $gte: [parseInt(order.buyDetails.price), discount.min]
                                 }, then: {
                                     $trunc: [{
                                         $subtract: [parseInt(order.buyDetails.price), {
-                                            $multiply: [parseInt(order.buyDetails.price), parseFloat(`.${discount.discount}`)]
+                                            $multiply: [parseInt(order.buyDetails.price), discount.rate]
                                         }]
                                     }, 1]
                                 }, else: parseInt(order.buyDetails.price)
@@ -1168,7 +1163,7 @@ export default {
                         selling_price: {
                             $toInt: order.buyDetails.price,
                         },
-                        details: details,
+                        details: { $literal: details },
                         OrderId: OrderId,
                         payId: payment_id,
                         proName: "$name",

@@ -237,7 +237,7 @@ function HomePost({ layout }) {
                                                         <div className='pt-2'>
                                                             <h6 className='UserGrayMain text-small oneLineTxt'><small>{obj.category}</small></h6>
                                                             <h6 className='UserBlackMain oneLineTxt'>{obj.name}</h6>
-                                                            <h6><small className='UserGrayMain text-small'><del>₹ {obj.mrp}</del></small> <span className='UserBlackMain'>₹ {obj.price}</span></h6>
+                                                            <h6><small className='UserGrayMain text-small'><del>৳ {obj.mrp}</del></small> <span className='UserBlackMain'>৳ {obj.price}</span></h6>
                                                         </div>
                                                     </Link>
                                                 </div>
@@ -349,7 +349,7 @@ function HomePost({ layout }) {
                                                         <div className='pt-2'>
                                                             <h6 className='UserGrayMain text-small oneLineTxt'><small>{obj.category}</small></h6>
                                                             <h6 className='UserBlackMain oneLineTxt'>{obj.name}</h6>
-                                                            <h6><small className='UserGrayMain text-small'><del>₹ {obj.mrp}</del></small> <span className='UserBlackMain'>₹ {obj.price}</span></h6>
+                                                            <h6><small className='UserGrayMain text-small'><del>৳ {obj.mrp}</del></small> <span className='UserBlackMain'>৳ {obj.price}</span></h6>
                                                         </div>
                                                     </Link>
                                                 </div>
@@ -487,7 +487,7 @@ function HomePost({ layout }) {
                                                         <div className='pt-2'>
                                                             <h6 className='UserGrayMain text-small oneLineTxt'><small>{obj.category}</small></h6>
                                                             <h6 className='UserBlackMain oneLineTxt'>{obj.name}</h6>
-                                                            <h6><small className='UserGrayMain text-small'><del>₹ {obj.mrp}</del></small> <span className='UserBlackMain'>₹ {obj.price}</span></h6>
+                                                            <h6><small className='UserGrayMain text-small'><del>৳ {obj.mrp}</del></small> <span className='UserBlackMain'>৳ {obj.price}</span></h6>
                                                         </div>
                                                     </Link>
                                                 </div>
@@ -599,7 +599,7 @@ function HomePost({ layout }) {
                                                         <div className='pt-2'>
                                                             <h6 className='UserGrayMain text-small oneLineTxt'><small>{obj.category}</small></h6>
                                                             <h6 className='UserBlackMain oneLineTxt'>{obj.name}</h6>
-                                                            <h6><small className='UserGrayMain text-small'><del>₹ {obj.mrp}</del></small> <span className='UserBlackMain'>₹ {obj.price}</span></h6>
+                                                            <h6><small className='UserGrayMain text-small'><del>৳ {obj.mrp}</del></small> <span className='UserBlackMain'>৳ {obj.price}</span></h6>
                                                         </div>
                                                     </Link>
                                                 </div>
@@ -667,7 +667,7 @@ function HomePost({ layout }) {
                                                                     <small>{obj.category}</small>
                                                                 </h6>
                                                                 <h6 className={style.proName + ' UserBlackMain oneLineTxt'}>{obj.name}</h6>
-                                                                <h6><small className='UserGrayMain text-small'><del>₹ {obj.mrp}</del></small> <span className='UserBlackMain'>₹ {obj.price}</span></h6>
+                                                                <h6><small className='UserGrayMain text-small'><del>৳ {obj.mrp}</del></small> <span className='UserBlackMain'>৳ {obj.price}</span></h6>
                                                             </div>
                                                         </div>
                                                     </Link>

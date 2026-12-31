@@ -72,7 +72,7 @@ function VendorDetailsComp({ vendorId }) {
           </div>
 
           <div className="col-md-6">
-            <label>Adhar Number</label>
+            <label>NID Number</label>
             <input value={data.adharNumber} type="text" readOnly disabled />
           </div>
 
@@ -87,12 +87,12 @@ function VendorDetailsComp({ vendorId }) {
           </div>
 
           <div className="col-md-6">
-            <label>Pan Card Number</label>
+            <label>Trade Licence Number</label>
             <input value={data.panNumber} type="text" readOnly disabled />
           </div>
 
           <div className="col-md-6">
-            <label>GSTIN</label>
+            <label>TIN / BIN Number</label>
             <input value={data.gstin} type="text" readOnly disabled />
           </div>
 
@@ -145,7 +145,7 @@ function VendorDetailsComp({ vendorId }) {
           </div>
 
           <div className="col-md-6">
-            <label>IFSC</label>
+            <label>Routing Number</label>
             <input value={data.bankIFSC} type="text" readOnly disabled />
           </div>
 

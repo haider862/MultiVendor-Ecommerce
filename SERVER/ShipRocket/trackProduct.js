@@ -2,6 +2,9 @@ import axios from "axios";
 import user from "../Helpers/user.js";
 
 export default (shipment_id, token) => {
+    // No Shiprocket account set: orders are taken without a courier link
+    if (!process.env.SHIPROCKET_EMAIL || !shipment_id) return Promise.resolve(null)
+
     return new Promise((resolve, reject) => {
         var config = {
             method: 'get',

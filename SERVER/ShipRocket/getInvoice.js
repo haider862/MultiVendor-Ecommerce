@@ -1,6 +1,9 @@
 import axios from "axios";
 
 export default (orderId, token) => {
+    // No Shiprocket account set: there is no courier invoice
+    if (!process.env.SHIPROCKET_EMAIL || !orderId) return Promise.resolve(null)
+
     return new Promise((resolve, reject) => {
         var data = JSON.stringify({
             "ids": [

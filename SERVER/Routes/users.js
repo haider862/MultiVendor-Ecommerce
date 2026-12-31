@@ -374,7 +374,7 @@ router.post('/sentOtpSignUp', (req, res) => {
                     let mailDetails = {
                         from: process.env.MAIL_FROM,
                         to: req.body.email,
-                        subject: 'Test mail',
+                        subject: 'Your verification code',
                         text: `your verification code is ${data.otp}`
                     }
 
@@ -391,7 +391,7 @@ router.post('/sentOtpSignUp', (req, res) => {
                                 let mailDetails = {
                                     from: process.env.MAIL_FROM,
                                     to: req.body.email,
-                                    subject: 'Test mail',
+                                    subject: 'Your verification code',
                                     text: `your verification code is ${otp}`
                                 }
 
@@ -423,7 +423,7 @@ router.post('/resentOtpSignUp', (req, res) => {
             let mailDetails = {
                 from: process.env.MAIL_FROM,
                 to: req.body.email,
-                subject: 'Test mail',
+                subject: 'Your verification code',
                 text: `your verification code is ${data.otp}`
             }
 
@@ -440,7 +440,7 @@ router.post('/resentOtpSignUp', (req, res) => {
                         let mailDetails = {
                             from: process.env.MAIL_FROM,
                             to: req.body.email,
-                            subject: 'Test mail',
+                            subject: 'Your verification code',
                             text: `your verification code is ${otp}`
                         }
 
@@ -533,7 +533,7 @@ router.post('/sentOtpForgot', (req, res) => {
                     let mailDetails = {
                         from: process.env.MAIL_FROM,
                         to: req.body.email,
-                        subject: 'Test mail',
+                        subject: 'Your verification code',
                         text: `your verification code is ${data.otp} for forgot password`
                     }
 
@@ -550,7 +550,7 @@ router.post('/sentOtpForgot', (req, res) => {
                                 let mailDetails = {
                                     from: process.env.MAIL_FROM,
                                     to: req.body.email,
-                                    subject: 'Test mail',
+                                    subject: 'Your verification code',
                                     text: `your verification code is ${otp} for forgot password`
                                 }
 
@@ -588,7 +588,7 @@ router.post('/resentOtpForgot', (req, res) => {
                     let mailDetails = {
                         from: process.env.MAIL_FROM,
                         to: req.body.email,
-                        subject: 'Test mail',
+                        subject: 'Your verification code',
                         text: `your verification code is ${data.otp} for forgot password`
                     }
 
@@ -605,7 +605,7 @@ router.post('/resentOtpForgot', (req, res) => {
                                 let mailDetails = {
                                     from: process.env.MAIL_FROM,
                                     to: req.body.email,
-                                    subject: 'Test mail',
+                                    subject: 'Your verification code',
                                     text: `your verification code is ${otp} for forgot password`
                                 }
 
@@ -803,7 +803,7 @@ router.put('/changeQuantityCart', CheckUser, (req, res) => {
     })
 })
 
-router.get('/getCartTotalPrice', (req, res) => {
+router.get('/getCartTotalPrice', CheckUser, (req, res) => {
     user.getCartTotalPrice(req.query.userId).then((amount) => {
         res.status(200).json(amount)
     }).catch((err) => {
@@ -891,6 +891,11 @@ router.post('/createRazorpayPayment', CheckUser, (req, res) => {
 })
 
 router.post('/order-item-razorpay', async (req, res) => {
+    // No online payment set up: never save an order as paid online
+    if (!process.env.RAZORPAY_ID) {
+        return res.status(400).json('payment')
+    }
+
     let token = await tokenShipRocket().catch(() => {
         res.status(500).json('err')
     })
@@ -977,74 +982,50 @@ router.post('/order-item-razorpay', async (req, res) => {
     }
 })
 
-router.post('/order-item-cod', async (req, res) => {
-    let token = await tokenShipRocket().catch(() => {
+router.post('/order-item-cod', CheckUser, async (req, res) => {
+    try {
+        let { userId, order } = req.body
+
+        let OrderId = `${Date.now() + Math.random()}`
+
+        let details = {
+            name: order.name,
+            number: order.number,
+            pin: order.pin,
+            locality: order.locality,
+            address: order.address,
+            city: order.city,
+            state: order.state,
+            payType: 'cod',
+            email: order.email
+        }
+
+        let isCart = order['order'].type === 'cart'
+        let build = isCart ? user.getCartProduct4Order : user.getBuyProduct4Order
+
+        // Prices, sizes and coupon are checked against the database in here
+        let orderItems = await build({
+            userId: userId,
+            payment_id: OrderId
+        }, order, details, OrderId, 0)
+
+        await user.AddAddress(details, userId).catch(() => {
+            console.log("Address Add Failed")
+        })
+
+        let token = await tokenShipRocket()
+        orderItems.order = await ShipRocketOrder('Postpaid', orderItems.order, token)
+
+        await user.createOrder(orderItems)
+
+        if (isCart) {
+            await user.emtyCart(userId)
+        }
+
+        res.status(200).json('done')
+    } catch (err) {
+        console.log("COD order refused", err?.message || '')
         res.status(500).json('err')
-    })
-
-    let OrderId = `${Date.now() + Math.random()}`
-
-    let { userId, order } = req.body
-
-    let details = {
-        name: order.name,
-        number: order.number,
-        pin: order.pin,
-        locality: order.locality,
-        address: order.address,
-        city: order.city,
-        state: order.state,
-        payType: order.payType,
-        email: order.email
-    }
-
-    let AddAddress = await user.AddAddress(details, userId).catch(() => {
-        console.log("Address Add Failed")
-    })
-
-    var extraDiscount = 0
-
-    if (order['order'].type === 'cart') {
-
-        let orderItems = await user.getCartProduct4Order({
-            userId: userId,
-            payment_id: OrderId
-        }, order, details, OrderId, extraDiscount).catch(() => {
-            res.status(500).json('err')
-        })
-
-        orderItems.order = await ShipRocketOrder('Postpaid', orderItems.order, token).catch(() => {
-            res.status(500).json('err')
-        })
-
-        user.createOrder(orderItems).then(() => {
-            user.emtyCart(userId).then(() => {
-                res.status(200).json('done')
-            }).catch(() => {
-                res.status(500).json('err')
-            })
-        }).catch(() => {
-            console.log("error")
-            res.status(500).json('err')
-        })
-    } else {
-        let orderItems = await user.getBuyProduct4Order({
-            userId: userId,
-            payment_id: OrderId
-        }, order, details, OrderId, extraDiscount).catch(() => {
-            res.status(500).json('err')
-        })
-
-        orderItems.order = await ShipRocketOrder('Postpaid', orderItems.order, token).catch(() => {
-            res.status(500).json('err')
-        })
-
-        user.createOrder(orderItems).then(() => {
-            res.status(200).json('done')
-        }).catch(() => {
-            console.log("error")
-            res.status(500).json('err')
-        })
     }
 })
 

@@ -2,6 +2,9 @@ import axiosLib from 'axios';
 const axios = axiosLib.default;
 
 export default () => {
+    // No Shiprocket account set: orders are taken without a courier link
+    if (!process.env.SHIPROCKET_EMAIL) return Promise.resolve(null)
+
     const url = "https://apiv2.shiprocket.in/v1/external/auth/login";
 
     const raw = JSON.stringify({

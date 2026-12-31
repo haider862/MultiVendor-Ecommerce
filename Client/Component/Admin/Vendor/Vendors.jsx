@@ -119,7 +119,7 @@ function Vendors({ loaded, setLoaded }) {
                                         pin_code: obj.pinCode,
                                         city: obj.city,
                                         state: obj.state,
-                                        country: "India",
+                                        country: "Bangladesh",
                                       }
                                     }).then((res) => {
                                       if (res.data.login) {

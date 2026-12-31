@@ -16,7 +16,7 @@ function SettingsComp({ venderLogged, setVendorLogged }) {
 
     const updateUserDetails = (e) => {
         e.preventDefault()
-        if (formData.number.length === 10) {
+        if (formData.number.length === 11) {
             vendorAxios((server) => {
                 server.put('/vendor/updateUserDetails', {
                     email: formData.email,
@@ -153,7 +153,7 @@ function SettingsComp({ venderLogged, setVendorLogged }) {
                                     </div>
 
                                     <div className="col-12">
-                                        <label htmlFor="adhar">Adhar Number</label>
+                                        <label htmlFor="adhar">NID Number</label>
                                         <input type="text" value={venderLogged.adharNumber} disabled />
                                     </div>
 
@@ -163,7 +163,7 @@ function SettingsComp({ venderLogged, setVendorLogged }) {
                                     </div>
 
                                     <div className="col-12">
-                                        <label htmlFor="gstin">Gstin</label>
+                                        <label htmlFor="gstin">TIN / BIN Number</label>
                                         <input type="text" value={venderLogged.gstin} disabled />
                                     </div>
                                 </div>
@@ -270,13 +270,13 @@ function SettingsComp({ venderLogged, setVendorLogged }) {
                                     </div>
 
                                     <div className="col-md-6">
-                                        <label>IFSC</label>
+                                        <label>Routing Number</label>
                                         <input type="text" value={formData.bankIFSC} onInput={(e) => {
                                             setFormData({
                                                 ...formData,
                                                 bankIFSC: e.target.value
                                             })
-                                        }} required placeholder='Enter IFSC' />
+                                        }} required placeholder='Enter Routing Number' />
                                     </div>
 
                                     <div className="col-md-6">

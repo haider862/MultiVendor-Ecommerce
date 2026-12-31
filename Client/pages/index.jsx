@@ -15,15 +15,15 @@ export async function getServerSideProps() {
     let layout = await Server.get('/users/getLayouts')
 
     if (layout.data.sliderOne === null) {
-      layout.data.sliderOne = []
+      layout.data.sliderOne = { items: [] }
     }
 
     if (layout.data.sliderTwo === null) {
-      layout.data.sliderTwo = []
+      layout.data.sliderTwo = { items: [] }
     }
 
     if (layout.data.banner === null) {
-      layout.data.banner = []
+      layout.data.banner = { file: [] }
     }
 
     return {

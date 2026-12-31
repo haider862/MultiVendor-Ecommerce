@@ -6,6 +6,11 @@ export default (
     payment,
     products, token
 ) => {
+    // No Shiprocket account set: orders are taken without a courier link
+    if (!process.env.SHIPROCKET_EMAIL) {
+        return Promise.resolve(products.map((obj) => ({ ...obj, order_id_shiprocket: null, shipment_id: null })))
+    }
+
     return new Promise(async (resolve, reject) => {
         products.map(async (obj, key) => {
             var params = qs.stringify({

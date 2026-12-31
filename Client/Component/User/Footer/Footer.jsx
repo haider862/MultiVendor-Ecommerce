@@ -53,9 +53,8 @@ function Footer() {
                         <h6 className='font-bolder'>Social Media</h6>
 
                         <ul className={style.FooterSMicons}>
-                            <li><button><i className="fa-brands fa-facebook-f"></i></button></li>
-                            <li><button><i className="fa-brands fa-instagram"></i></button></li>
-                            <li><button><i className="fa-brands fa-youtube"></i></button></li>
+                            <li><a href="https://www.facebook.com/meghnabazaarbd" target="_blank" rel="noreferrer" aria-label="Facebook"><i className="fa-brands fa-facebook-f"></i></a></li>
+                            <li><a href="https://www.instagram.com/meghnabazaarbd" target="_blank" rel="noreferrer" aria-label="Instagram"><i className="fa-brands fa-instagram"></i></a></li>
                         </ul>
 
                     </div>

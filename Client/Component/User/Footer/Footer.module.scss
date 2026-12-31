@@ -33,7 +33,12 @@
         display: inline;
         padding-right: 10px;
 
-        button {
+        button,
+        a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
             border: 1px solid $MainLtGrey;
             background: white;
             color: $MainBLack;

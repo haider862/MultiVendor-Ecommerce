@@ -46,13 +46,10 @@ function HomePost({ layout }) {
                                     slidesPerView: '2',
                                 },
                                 768: {
-                                    slidesPerView: '3',
-                                },
-                                992: {
                                     slidesPerView: '4',
                                 },
-                                1205: {
-                                    slidesPerView: '5',
+                                1200: {
+                                    slidesPerView: '6',
                                 },
                             }}
                         >
@@ -154,13 +151,10 @@ function HomePost({ layout }) {
                                     slidesPerView: '2',
                                 },
                                 768: {
-                                    slidesPerView: '3',
-                                },
-                                992: {
                                     slidesPerView: '4',
                                 },
-                                1205: {
-                                    slidesPerView: '5',
+                                1200: {
+                                    slidesPerView: '6',
                                 },
                             }}
                         >
@@ -266,13 +260,10 @@ function HomePost({ layout }) {
                                     slidesPerView: '2',
                                 },
                                 768: {
-                                    slidesPerView: '3',
-                                },
-                                992: {
                                     slidesPerView: '4',
                                 },
-                                1205: {
-                                    slidesPerView: '5',
+                                1200: {
+                                    slidesPerView: '6',
                                 },
                             }}
                         >
@@ -403,13 +394,10 @@ function HomePost({ layout }) {
                                     slidesPerView: '2',
                                 },
                                 768: {
-                                    slidesPerView: '3',
-                                },
-                                992: {
                                     slidesPerView: '4',
                                 },
-                                1205: {
-                                    slidesPerView: '5',
+                                1200: {
+                                    slidesPerView: '6',
                                 },
                             }}
                         >
@@ -516,13 +504,10 @@ function HomePost({ layout }) {
                                     slidesPerView: '2',
                                 },
                                 768: {
-                                    slidesPerView: '3',
-                                },
-                                992: {
                                     slidesPerView: '4',
                                 },
-                                1205: {
-                                    slidesPerView: '5',
+                                1200: {
+                                    slidesPerView: '6',
                                 },
                             }}
                         >

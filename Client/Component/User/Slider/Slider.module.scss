@@ -30,6 +30,16 @@
     padding-top: 3em;
     padding-bottom: 3em;
 
+    // On a phone the text and the button go under the picture, not over it
+    .SlideImgDiv {
+        @media only screen and (max-width: 767px) {
+            background-position: top center !important;
+            background-size: 100% auto !important;
+            padding-top: 40%;
+            text-align: center;
+        }
+    }
+
     .SlideMainText {
         font-size: 50px;
         display: block;

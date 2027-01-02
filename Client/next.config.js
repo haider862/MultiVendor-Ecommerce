@@ -15,9 +15,18 @@ const serverId = process.env.SERVER_ID || process.env.ServerId || (serverUrl || 
 
 const nextConfig = withPWA({
   reactStrictMode: true,
+  // Shared hosting gives the account only a few processes: build with one worker
+  experimental: {
+    cpus: 1,
+  },
   env: {
     ServerId: serverId,
     ServerUrl: serverUrl
+  },
+  async rewrites() {
+    return [
+      { source: '/sitemap.xml', destination: '/api/sitemap' }
+    ]
   },
 })
 

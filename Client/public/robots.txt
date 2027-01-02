@@ -8,3 +8,5 @@ Disallow: /address
 Disallow: /orders
 Disallow: /wishlist
 Disallow: /search
+
+Sitemap: https://meghnabazaar.xyz/sitemap.xml
